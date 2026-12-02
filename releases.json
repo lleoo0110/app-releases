@@ -1,4 +1,18 @@
 {
+  "komonjotranslator": {
+    "app": "komonjotranslator",
+    "assets": {
+      "macos-arm64": {
+        "sha256": "3c0ffa01a5842ba0901046d2cc7cfa25a12696262382b0799f8fc352d61d2c58",
+        "size": 1076508873,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.0.1/KomonjoTranslator-1.0.1-macos-arm64.dmg"
+      }
+    },
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/komonjotranslator-v1.0.1",
+    "published": "2026-12-02",
+    "signature": "f0dtPWjmtUjRr7ga6wlbJY02y0g50Ojhqjesd5Onek35EETuJE6AELO/jqiCGTSCoMCJmAIOWtDyT3bdPUOWBQ==",
+    "version": "1.0.1"
+  },
   "paperstudioai": {
     "app": "paperstudioai",
     "assets": {
