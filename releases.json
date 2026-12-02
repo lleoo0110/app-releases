@@ -6,11 +6,16 @@
         "sha256": "a9b8b89fec47b0f33b61edef3c5340f52277ad4918c501b60c0489ade2065063",
         "size": 387040437,
         "url": "https://github.com/lleoo0110/app-releases/releases/download/paperstudioai-v1.0.2/PaperStudioAI-1.0.2-macos-arm64.dmg"
+      },
+      "windows-x64": {
+        "sha256": "6e9b38737fe1eeab3829a67d016acb504df240c3e8445dc64190a503874b5145",
+        "size": 267313369,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/paperstudioai-v1.0.2/PaperStudioAI-1.0.2-windows-x64-setup.exe"
       }
     },
     "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/paperstudioai-v1.0.2",
     "published": "2026-12-02",
-    "signature": "f5Hp5c5iIBUWPX4uUmxzICSzSML0Ph0xNqNBH7K3Yrum7LHgsLNgc/kB1NUQGw/RZHQndABPbQeq3Z2j+t9qBw==",
+    "signature": "aZkb+bBWng1yHM8zxy2j2Z1z/KPU5jSomByUP8n1KQLU5AD6ADhR205ifeTOLo1w0Q5w154Lj/782lR7YUP+AQ==",
     "version": "1.0.2"
   }
 }
