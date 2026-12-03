@@ -17,27 +17,15 @@
     "app": "komonjotranslator",
     "assets": {
       "macos-arm64": {
-        "sha256": "3c0ffa01a5842ba0901046d2cc7cfa25a12696262382b0799f8fc352d61d2c58",
-        "size": 1076508873,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.0.1/KomonjoTranslator-1.0.1-macos-arm64.dmg"
-      },
-      "windows-x64": {
-        "parts": [
-          {
-            "sha256": "b4c5f24f90fffc1c0f416e7ef6e7a3ee24e023d75f3436b3b1b6be5c05b51bac",
-            "size": 2066005676,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.0.1/KomonjoTranslator-1.0.1-windows-x64-setup-1.bin"
-          }
-        ],
-        "sha256": "30f16cab2a71292c7b44323f3fc2a7a2d7546a764c77c185d488482d0cbf3d6c",
-        "size": 2623456,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.0.1/KomonjoTranslator-1.0.1-windows-x64-setup.exe"
+        "sha256": "c943a1d48c952fb11b1bc09d00bf5e6fc275ae6b30c4737a23a5a031b23e7529",
+        "size": 1079885648,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.0.0/KomonjoTranslator-1.0.0-macos-arm64.dmg"
       }
     },
-    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/komonjotranslator-v1.0.1",
-    "published": "2026-12-02",
-    "signature": "V/9+xbuyoLJqWYAyaHA+wDg3DvctDlvaFcx1wa3eLB9MdX074snxpJePXUcuSpGDb0ITXdjFlYVs5ILty1pNCg==",
-    "version": "1.0.1"
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/komonjotranslator-v1.0.0",
+    "published": "2026-12-03",
+    "signature": "oNXxeCUGwqiru38mKX4x8ddjvoIMEIzBlxUiXrEl4D2Pbnj9Q1JGfEP5zJbSfdx36gKb307mQOvg747kspSfAg==",
+    "version": "1.0.0"
   },
   "paperstudioai": {
     "app": "paperstudioai",
