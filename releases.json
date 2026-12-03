@@ -34,11 +34,16 @@
         "sha256": "0eccc4de693643e671873db36cd91fa93aece747c2d393d5992694a849e833ea",
         "size": 387857090,
         "url": "https://github.com/lleoo0110/app-releases/releases/download/paperstudioai-v1.0.0/PaperStudioAI-1.0.0-macos-arm64.dmg"
+      },
+      "windows-x64": {
+        "sha256": "db3c5b82d6a96ff607a6b0b6d1bd2583b74043108fa5cf9787a06fffbc2665c9",
+        "size": 267317912,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/paperstudioai-v1.0.0/PaperStudioAI-1.0.0-windows-x64-setup.exe"
       }
     },
     "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/paperstudioai-v1.0.0",
     "published": "2026-12-03",
-    "signature": "xVTfaWI5W/9D7dGHpr1WZxBduAn0R+P8AdyqeXcU0aOXDVz1EXeeE9/6FYyzv0hDHw4v5KflfQ927lIbD6iZAA==",
+    "signature": "ob3Iu5ejEja8utJknMm2hAYviwby1t1woG4wigGSkxv8rOvm6LXIT081h8EE4MkgY3QF5KyQEsghEq+maN2/Dw==",
     "version": "1.0.0"
   },
   "tsuzuri": {
