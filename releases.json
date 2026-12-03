@@ -10,24 +10,24 @@
       "windows-x64": {
         "parts": [
           {
-            "sha256": "e31a3ce640141252c51425ee2f9c37b4bd85d5548af7033cc12d86e44ef785bc",
+            "sha256": "b98ed6825f45fd5a930dd532c3788d0759785c556c0e8b8bdc1b74154d711ca3",
             "size": 2097276160,
             "url": "https://github.com/lleoo0110/app-releases/releases/download/graphbci-v1.0.0/GraphBCI-1.0.0-setup-1.bin"
           },
           {
-            "sha256": "fb4b68b88a7adf31e53bc796df7b4b8a442d7cd5bebdcaf2df4b7adb073e1b95",
-            "size": 26137450,
+            "sha256": "b014f226da3355e351029a2ff80c7110b3d4045511cbdd32d86449eb4a4830d6",
+            "size": 26099154,
             "url": "https://github.com/lleoo0110/app-releases/releases/download/graphbci-v1.0.0/GraphBCI-1.0.0-setup-2.bin"
           }
         ],
-        "sha256": "121fd225099666c1f22a30732bee3ba39034e1bb69fe6685e9a2d671b97483fd",
+        "sha256": "2504ff96b434179492117af7e92e4b04e78489927a108f6d9e975418884b4747",
         "size": 2723634,
         "url": "https://github.com/lleoo0110/app-releases/releases/download/graphbci-v1.0.0/GraphBCI-1.0.0-setup.exe"
       }
     },
     "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/graphbci-v1.0.0",
     "published": "2026-12-03",
-    "signature": "6NlS2bPccOJ/mtzp6kVqO/KsCfOS84AfxM0WOV7ne/Q/p//4zHH051Fmb0Bt2YHGhPCbDK8bOK5CiSGAvWY3CA==",
+    "signature": "YNWJxFLqN9oqRff51oEEoCxGW5aw23GlD754SaFYBUCWvm73qQoLJfj3inpJy1ttA0086t8i2DcSbA/2DG/cCg==",
     "version": "1.0.0"
   },
   "komonjotranslator": {
