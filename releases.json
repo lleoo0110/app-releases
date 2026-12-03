@@ -86,24 +86,24 @@
       "windows-x64": {
         "parts": [
           {
-            "sha256": "6f24975e68e9780300bb6b741e1a648e3b667330521f2e4d9cacbbd97093574e",
+            "sha256": "cf6a2e14ee259b6ac66198efcb192ca08b288b09b6b9c03972cef6138021cfa5",
             "size": 2097499392,
             "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup-1.bin"
           },
           {
-            "sha256": "033606250a95a649846687583f9a1d354a713c7b57cb64a8cbe0ecbc8b756766",
-            "size": 657873568,
+            "sha256": "f2b3f4fb90e9944313e8e6c0c21e2b818f757ac1f09baf60b2ae06cb1c58548b",
+            "size": 657910286,
             "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup-2.bin"
           }
         ],
-        "sha256": "d770792d2ece39a8733bba0b43dab18300d8edd44c7256770e143bf5439e904b",
-        "size": 2500161,
+        "sha256": "79f06b62036b489243af998525e05f1702b83a37cfa44b0941c88cb69a87b050",
+        "size": 2500162,
         "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup.exe"
       }
     },
     "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/tsuzuri-v1.0.0",
     "published": "2026-12-03",
-    "signature": "AAUTDvOtpZ8WU9FoeBFyF90gJRDS/pR7Oqrwy8LnVu2bG4AbuXvCIEVMvkvMDT8BTuDZoFF/NKwsGtnk2ZjECg==",
+    "signature": "wnQOunIwywWih0+JdTVQd/Z+CJH5Te8SpkRmcsAS/ve1mWZhvLVWLAVZhDme58DkCSu6iYkF18FlTwiOeXV6Bw==",
     "version": "1.0.0"
   }
 }
