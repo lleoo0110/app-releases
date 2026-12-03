@@ -61,49 +61,27 @@
   "tsuzuri": {
     "app": "tsuzuri",
     "assets": {
-      "macos-arm64": {
-        "pieces": [
-          {
-            "sha256": "cc85a7eb8d0378a3470c12ed4ca33c62f3868751e30d6c36344152a794ebb209",
-            "size": 2000000000,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-macos-arm64.dmg.001"
-          },
-          {
-            "sha256": "91b2d0e2479cb987fb8045d507e2853baaf13302d1094e9d4fed546f357568bb",
-            "size": 2000000000,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-macos-arm64.dmg.002"
-          },
-          {
-            "sha256": "df508a4ec0cb567a02063f246d6a5af9f7c8d4735b93604d22d34f6737c41d82",
-            "size": 1402693747,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-macos-arm64.dmg.003"
-          }
-        ],
-        "sha256": "5bdbbbd4b553b7904c45b6f28459805e3ac95d2309957ea2ecea883eea507bcf",
-        "size": 5402693747,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-macos-arm64.dmg.001"
-      },
       "windows-x64": {
         "parts": [
           {
-            "sha256": "f6ddb7fc4ff0d741c4e7881e6b618cb86c9a81e88294b6daa8d3eaa7313ce8d5",
+            "sha256": "6f24975e68e9780300bb6b741e1a648e3b667330521f2e4d9cacbbd97093574e",
             "size": 2097499392,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-windows-x64-setup-1.bin"
+            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup-1.bin"
           },
           {
-            "sha256": "7fc434358c32e6a9ced83b9f1ab3e719402ea63143467ca238ef6ce88e57e191",
-            "size": 657802005,
-            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-windows-x64-setup-2.bin"
+            "sha256": "033606250a95a649846687583f9a1d354a713c7b57cb64a8cbe0ecbc8b756766",
+            "size": 657873568,
+            "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup-2.bin"
           }
         ],
-        "sha256": "1cf1c82e08372a9ee33ed9e30b8bbd5815c71ad8579bca2fe1446ab896b4614f",
-        "size": 2500181,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.1/Tsuzuri-1.0.1-windows-x64-setup.exe"
+        "sha256": "d770792d2ece39a8733bba0b43dab18300d8edd44c7256770e143bf5439e904b",
+        "size": 2500161,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.0.0/Tsuzuri-1.0.0-windows-x64-setup.exe"
       }
     },
-    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/tsuzuri-v1.0.1",
-    "published": "2026-12-02",
-    "signature": "UeOUGUgAVgeEbyZbO1AcOY6Vpo9f9bKpQUuSLfE6Wle8f2R1iKWcNGFhr4fqFtXmIK4fJxa6vCqZCbTmosNlCQ==",
-    "version": "1.0.1"
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/tsuzuri-v1.0.0",
+    "published": "2026-12-03",
+    "signature": "Y0TAV76jtOLpuXFUO5jbLgSDRfyDUBEZLE6DrhNurz+6D7Ch9rHS2XYnkA1cccOIRQIQSgAmtBUtivr9JdoiBg==",
+    "version": "1.0.0"
   }
 }
