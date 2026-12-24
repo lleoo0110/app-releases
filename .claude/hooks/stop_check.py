@@ -5,7 +5,8 @@ hook として（stdin に JSON を受け取る）:
   SessionStart  作業ツリーの中身を基準点として記録する
   Stop          基準点から変わっていれば検査し，失敗かレビュー未実施なら差し戻す
 
-コマンドとして（parallel-review skill が使う）:
+コマンドとして（終える前に自分で検査するときと，parallel-review skill が使う）:
+  python3 stop_check.py check           Stop と同じ検査を走らせる。合格すれば，中身が変わるまで Stop は走らせ直さない
   python3 stop_check.py diff [--stat]   このセッションで変わった分の差分を出す
   python3 stop_check.py review-done     いまの内容をレビュー済みとして記録する
   python3 stop_check.py status          記録の状態を出す
@@ -21,7 +22,7 @@ hook として（stdin に JSON を受け取る）:
 - 記録と git のオブジェクトは一時領域へ置き，リポジトリの中には何も書かない
 - 秘匿ファイルと大きいファイルは，中身を一時領域へ写さず ID だけを取る。差分にも出さない
 
-環境変数: STOP_CHECK=off で無効，STOP_CHECK_TIMEOUT で制限時間（秒）を変える。
+環境変数: STOP_CHECK=off で無効，STOP_CHECK_TIMEOUT で制限時間（秒．既定は hook 120，check 540）を変える。
 STOP_CHECK_REVIEW=always で，無人実行（claude -p，codex exec，agy -p）にもレビューを求める。
 ticket-auto の無人実行（TICKET_RUNNER_WORKTREE）は自前のゲートを持つので対象外にする。
 
@@ -44,6 +45,7 @@ import warnings
 from pathlib import Path
 
 DEFAULT_TIMEOUT = 120
+COMMAND_TIMEOUT = 540  # 自分で走らせる check は，hook の時間切れより長く待てる
 MAX_BLOCKS = 3
 GIT_TIMEOUT = 30
 CHECK_SCRIPTS = ("scripts/check-fast.sh", "scripts/check.sh")
@@ -614,6 +616,42 @@ def made_by_check(snapshot: Snapshot, state: dict, before: str, now: str) -> boo
     return True
 
 
+def passed_key(root: Path, folder: Path, tree: str) -> str:
+    """合格の印の名前。下位フォルダの検査の合格を，プロジェクト全体の合格と取り違えないよう分ける。"""
+    if folder == root:
+        return tree
+    return f"{tree}-{hashlib.sha256(str(folder).encode()).hexdigest()[:8]}"
+
+
+def run_check(
+    snapshot: Snapshot, state: dict, folder: Path, base: str, now: str, timeout: float
+) -> tuple[str, str, str, str, bool]:
+    """検査を 1 回走らせ，合格なら中身に印を付ける。(結果, 検査の名前, 出力, 検査後の中身, 編集されたか) を返す。
+
+    結果は ok | failed | timeout | disturbed。disturbed は，合格したが実行中に誰かが編集したことを表す。
+    """
+    store = snapshot.store
+    edited = False
+    label = next((name for name in CHECK_SCRIPTS if (folder / name).is_file()), "")
+    if not label:
+        label = "変更したファイルの構文検査"
+        output = generic_check(snapshot, base, now)
+        result = "failed" if output else "ok"
+    else:
+        result, output = run_script(folder, label, timeout)
+        before, now = now, snapshot.current()
+        if before != now:
+            if made_by_check(snapshot, state, before, now):
+                if store.marked("reviewed", before):
+                    store.mark("reviewed", now)  # 検査自身の生成物で，レビューの記録を外さない
+            else:
+                edited = True  # 失敗や時間切れでも，検査していない中身を「済み」にしない
+                result = "disturbed" if result == "ok" else result
+    if result == "ok":
+        store.mark("passed", passed_key(snapshot.root, folder, now))
+    return result, label, output, now, edited
+
+
 def on_stop(payload: dict, harness: str, store: Store, folder: Path) -> int:
     if harness == "antigravity" and payload.get("terminationReason") in ("USER_CANCELED", "ERROR"):
         return let_stop(harness)
@@ -640,27 +678,14 @@ def on_stop(payload: dict, harness: str, store: Store, folder: Path) -> int:
 
     notices = []
     disturbed = False
-    if not store.marked("passed", now):
-        label = next((name for name in CHECK_SCRIPTS if (folder / name).is_file()), "")
-        if label:
-            timeout = float(os.environ.get("STOP_CHECK_TIMEOUT") or DEFAULT_TIMEOUT)
-            result, output = run_script(folder, label, timeout)
-            before, now = now, snapshot.current()
-            if before != now:
-                disturbed = not made_by_check(snapshot, state, before, now)
-                if not disturbed and store.marked("reviewed", before):
-                    store.mark("reviewed", now)  # 検査自身の生成物で，レビューの記録を外さない
-        else:
-            label, timeout = "変更したファイルの構文検査", 0
-            output = generic_check(snapshot, base, now)
-            result = "failed" if output else "ok"
-        if result == "ok" and not disturbed:
-            store.mark("passed", now)
-        elif result == "ok":
+    if not store.marked("passed", passed_key(snapshot.root, folder, now)):
+        timeout = float(os.environ.get("STOP_CHECK_TIMEOUT") or DEFAULT_TIMEOUT)
+        result, label, output, now, disturbed = run_check(snapshot, state, folder, base, now, timeout)
+        if result == "disturbed":
             notices.append(f"未確認: {label} の実行中にファイルが変わった")
         elif result == "timeout":
             notices.append(f"未確認: {label} が {timeout:.0f} 秒で終わらなかった")
-        else:
+        elif result == "failed":
             state["blocks"] = state.get("blocks", 0) + 1
             # 差し戻しても中身が変わらないなら，エージェントには直せない失敗である
             stuck = continuing and state.get("failed") == now
@@ -724,6 +749,47 @@ def hook_main(payload: dict) -> int:
 # --- コマンド ------------------------------------------------------------------
 
 
+def check_folder(root: Path) -> Path:
+    """検査のスクリプトを探す場所。今いる場所から記録の単位まで上る。"""
+    start = Path.cwd().resolve()
+    for folder in (start, *start.parents):
+        if any((folder / name).is_file() for name in CHECK_SCRIPTS):
+            return folder
+        if folder == root:
+            break
+    return root
+
+
+def command_check(snapshot: Snapshot, state: dict, now: str) -> int:
+    """終了前と同じ検査を自分で走らせる。合格すれば，中身が変わるまで Stop hook は走らせ直さない。"""
+    store = snapshot.store
+    folder = check_folder(snapshot.root)
+    if store.marked("passed", passed_key(snapshot.root, folder, now)):
+        print(f"検査済み: 前回の合格から変わっていない（{now[:12]}）")
+        return 0
+    base = state.get("base") or snapshot.inherited_base()
+    if base is None and snapshot.git_dir:
+        base = git_output(snapshot.root, "rev-parse", "--verify", "-q", "HEAD^{tree}") or snapshot.empty()
+    if base is None and not any((folder / name).is_file() for name in CHECK_SCRIPTS):
+        print("未確認: 基準点も検査のスクリプトも無い．変更したファイルを直接確かめること", file=sys.stderr)
+        return 1
+    timeout = float(os.environ.get("STOP_CHECK_TIMEOUT") or COMMAND_TIMEOUT)
+    generated = state.get("generated")
+    result, label, output, now, _ = run_check(snapshot, state, folder, base or now, now, timeout)
+    if state.get("generated") != generated and state.get("base") is not None:
+        store.save(state)
+    if output:
+        print(output.rstrip())
+    words = {
+        "ok": "合格",
+        "failed": "失敗",
+        "timeout": f"未確認: {timeout:.0f} 秒で終わらなかった",
+        "disturbed": "未確認: 実行中にファイルが変わった",
+    }
+    print(f"{label}: {words[result]}")
+    return 0 if result == "ok" else 1
+
+
 def command_main(argv: list[str]) -> int:
     names = ("CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "ANTIGRAVITY_CONVERSATION_ID")
     session = next((os.environ[name] for name in names if os.environ.get(name)), "")
@@ -734,6 +800,8 @@ def command_main(argv: list[str]) -> int:
         store.mark("reviewed", now)
         print(f"レビュー済みとして記録した: {now[:12]}")
         return 0
+    if argv[0] == "check":
+        return command_check(snapshot, state, now)
     base = state.get("reviewed") or state.get("base") or snapshot.inherited_base()
     if argv[0] == "diff":
         if base is None and snapshot.git_dir:
@@ -745,7 +813,7 @@ def command_main(argv: list[str]) -> int:
         flags = {kind: store.marked(kind, now) for kind in ("passed", "reviewed")}
         print(json.dumps({"now": now, "base": state.get("base"), **flags}, ensure_ascii=False))
         return 0
-    print("使い方: stop_check.py [diff [--stat] | review-done | status]", file=sys.stderr)
+    print("使い方: stop_check.py [check | diff [--stat] | review-done | status]", file=sys.stderr)
     return 1
 
 
