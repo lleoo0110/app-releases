@@ -74,14 +74,14 @@
     "app": "tsuzuri",
     "assets": {
       "macos-arm64": {
-        "sha256": "ee3819729725923417b5c76f5eab9293a7e51e650334bafda6d3d5cc11fef3d8",
-        "size": 592174367,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.2.0/Tsuzuri-1.2.0-macos-arm64.dmg"
+        "sha256": "2c082211011b72e2c6e4d90b4eec14336db29231dcd397cd9584f3acd02d61d1",
+        "size": 586680116,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/tsuzuri-v1.3.0/Tsuzuri-1.3.0-macos-arm64.dmg"
       }
     },
-    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/tsuzuri-v1.2.0",
-    "published": "2026-12-16",
-    "signature": "F3GSaeSKLLOaiBZ6CiXyOmyn3VI1txVFBtcaAg1AiDCOe2eCkXcuQFtIEkkGoBMyVylsEb198hlzF5BINvn9AA==",
-    "version": "1.2.0"
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/tsuzuri-v1.3.0",
+    "published": "2026-12-26",
+    "signature": "ndF3wQPW/TwkvoHF/H5oGSOGBK7gyQmR89Eh2TbOaKDSyPV4+2P8YiN2pGE3ErIF/b975tHe5Bum2Nj93cc8Dg==",
+    "version": "1.3.0"
   }
 }
