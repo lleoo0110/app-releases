@@ -3,15 +3,15 @@
     "app": "graphbci",
     "assets": {
       "macos-arm64": {
-        "sha256": "849269844fe6bc8df90f1ddfb0269e431bd516375f1a3b5fac5a9348a2a06f9e",
-        "size": 653500617,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/graphbci-v1.2.0/GraphBCI-1.2.0-macos-arm64.dmg"
+        "sha256": "48214c6b37d7743207bf9d3020b802a810b10a33976912b9b7c8df761cfb56dc",
+        "size": 659241140,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/graphbci-v1.2.1/GraphBCI-1.2.1-macos-arm64.dmg"
       }
     },
-    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/graphbci-v1.2.0",
-    "published": "2026-12-30",
-    "signature": "t3Zb7aBLRF+K2scRUZgSZee9Z6Oo3Ja0Q+yPUz1yy2GLlUFqcQfqVsSMpFDu7NFzG37OJ5lv3HChqA+sg0YNBw==",
-    "version": "1.2.0"
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/graphbci-v1.2.1",
+    "published": "2027-01-01",
+    "signature": "OuIxcUZW0cNd4KMfnHiUz/wbH+oKvKDVJzso7fzWGx1/8FBhq3Gz8ftTbVBUdafI5IXeC1ou6zLimeyaXcG3Bg==",
+    "version": "1.2.1"
   },
   "komonjotranslator": {
     "app": "komonjotranslator",
