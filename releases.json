@@ -17,15 +17,15 @@
     "app": "komonjotranslator",
     "assets": {
       "macos-arm64": {
-        "sha256": "5c82b34506b0343696ec5eda0c18826b8b8fd931d0c912f1ef560c7f22b2e047",
-        "size": 1131745029,
-        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.2.2/KomonjoTranslator-1.2.2-macos-arm64.dmg"
+        "sha256": "8ff9919973b2c63ecead513c3a491760e336118257f3016ae28e91b29bd190e1",
+        "size": 1131697305,
+        "url": "https://github.com/lleoo0110/app-releases/releases/download/komonjotranslator-v1.2.3/KomonjoTranslator-1.2.3-macos-arm64.dmg"
       }
     },
-    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/komonjotranslator-v1.2.2",
-    "published": "2027-01-01",
-    "signature": "aEZKeK+6qyZNS8FmUUnFBYeasH4ChJVX38FRKC5u4yThrUv1/I5oy1aUfCa0bB+k6vtImndxErTJ6b06m/ITCg==",
-    "version": "1.2.2"
+    "notes_url": "https://github.com/lleoo0110/app-releases/releases/tag/komonjotranslator-v1.2.3",
+    "published": "2027-01-02",
+    "signature": "imTYOd3t4QrvBT/y7/FmiFJRYDwyML+9Dayd9E4QH0Qt3xu1lvDiAKbGie4stNPI1+PaViUAb7C4FfDt2ghhBg==",
+    "version": "1.2.3"
   },
   "paperstudioai": {
     "app": "paperstudioai",
